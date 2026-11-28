@@ -229,7 +229,7 @@
     <div class="dialog-header">
       <h1 id="repeatTitle" data-i18n="repetitions">Repetitions</h1>
       <form method="dialog">
-        <button class="close-menu" type="submit" aria-label="Close" data-i18n-label="close">
+        <button class="close-menu" type="submit" aria-label="Close" data-i18n-label="close" autofocus>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="m6 6 12 12M18 6 6 18"/>
           </svg>
@@ -247,7 +247,7 @@
       <label for="repeatInput" data-i18n="customRepeats">Or enter your number</label>
       <p id="repeatHint" class="repeat-hint" data-i18n="repeatHint"></p>
       <input id="repeatInput" name="repeats" type="number" inputmode="numeric" min="1"
-             max="9007199254740991" step="1" required aria-describedby="repeatHint" autofocus>
+             max="9007199254740991" step="1" required aria-describedby="repeatHint">
       <p id="repeatError" class="repeat-error" hidden></p>
       <button class="save-repeats" type="submit" data-i18n="save">Save</button>
     </form>
