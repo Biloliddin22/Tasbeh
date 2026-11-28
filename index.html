@@ -105,6 +105,11 @@
   <title>Tasbeh</title>
 </head>
 <body>
+  <svg class="icon-definitions" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <path id="tasbeh-star" d="M11.1 3.5 Q12 1.7 12.9 3.5 L15.1 8 L20.1 8.7 Q22.1 9 20.6 10.4 L17 13.9 L17.9 18.9 Q18.2 20.9 16.4 20 L12 17.7 L7.6 20 Q5.8 20.9 6.1 18.9 L7 13.9 L3.4 10.4 Q1.9 9 3.9 8.7 L8.9 8 Z"/>
+    </defs>
+  </svg>
   <div id="startupLoader" role="status"><span>Tasbeh</span></div>
   <main class="app">
     <header class="app-header">
@@ -156,22 +161,25 @@
     </header>
 
     <div class="controls" id="freestyleControls">
-      <label class="select-field">
-        <span data-i18n="zikr">Zikr</span>
-        <select id="zikrSelect">
-          <button type="button"><selectedcontent></selectedcontent></button>
-        </select>
-      </label>
-      <label class="select-field">
-        <span data-i18n="limit">Limit</span>
-        <select id="limitSelect">
+      <div class="select-field zikr-field">
+        <span id="zikrLabel" data-i18n="zikr">Zikr</span>
+        <button id="openZikrMenu" class="field-value" type="button" popovertarget="zikrMenu" aria-expanded="false"
+                aria-controls="zikrMenu" aria-labelledby="zikrLabel selectedZikr">
+          <span id="selectedZikr"></span>
+        </button>
+      </div>
+      <div class="select-field">
+        <span id="limitLabel" data-i18n="limit">Limit</span>
+        <select id="limitSelect" aria-labelledby="limitLabel">
           <button type="button"><selectedcontent></selectedcontent></button>
           <option value="11">11</option>
           <option value="33">33</option>
           <option value="99">99</option>
           <option value="1000">1000</option>
         </select>
-      </label>
+        <button id="favoriteLimit" class="field-value" type="button" aria-haspopup="dialog"
+                aria-labelledby="limitLabel favoriteLimit" hidden>33</button>
+      </div>
     </div>
     <button class="daily-open" id="openDaily" type="button" aria-haspopup="dialog" hidden>
       <span data-i18n="dailyZikr">Daily zikr</span>
@@ -199,6 +207,51 @@
       </button>
     </div>
   </main>
+
+  <section id="zikrMenu" class="zikr-picker" popover aria-label="Zikr list" data-i18n-label="zikrListLabel">
+    <div class="favorites-toolbar">
+      <button id="favoritesToggle" class="favorites-toggle" type="button" role="switch" aria-checked="false">
+        <svg class="favorite-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tasbeh-star"/></svg>
+        <span data-i18n="favorites">Favorites</span>
+        <span class="switch-track" aria-hidden="true"></span>
+      </button>
+      <div class="favorites-actions">
+        <button id="browseZikrs" type="button" class="browse-zikrs" hidden></button>
+        <button id="reorderFavorites" type="button" class="browse-zikrs" aria-pressed="false" hidden></button>
+      </div>
+    </div>
+    <p id="favoriteOrderStatus" role="status" class="visually-hidden"></p>
+    <p id="favoritesEmpty" class="favorites-empty" data-i18n="favoritesEmpty" hidden></p>
+    <ul id="zikrList" class="zikr-list"></ul>
+  </section>
+
+  <dialog id="repeatMenu" class="repeat-dialog animated-dialog" aria-labelledby="repeatTitle">
+    <div class="dialog-header">
+      <h1 id="repeatTitle" data-i18n="repetitions">Repetitions</h1>
+      <form method="dialog">
+        <button class="close-menu" type="submit" aria-label="Close" data-i18n-label="close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <p id="repeatZikr" class="repeat-zikr"></p>
+    <form id="repeatForm">
+      <div id="repeatPresets" class="repeat-presets" role="group" aria-label="Quick values" data-i18n-label="quickValues">
+        <button type="button" data-repeat="11">11</button>
+        <button type="button" data-repeat="33">33</button>
+        <button type="button" data-repeat="99">99</button>
+        <button type="button" data-repeat="1000">1000</button>
+      </div>
+      <label for="repeatInput" data-i18n="customRepeats">Or enter your number</label>
+      <p id="repeatHint" class="repeat-hint" data-i18n="repeatHint"></p>
+      <input id="repeatInput" name="repeats" type="number" inputmode="numeric" min="1"
+             max="9007199254740991" step="1" required aria-describedby="repeatHint" autofocus>
+      <p id="repeatError" class="repeat-error" hidden></p>
+      <button class="save-repeats" type="submit" data-i18n="save">Save</button>
+    </form>
+  </dialog>
 
   <dialog id="dailyMenu" aria-labelledby="dailyTitle">
     <div class="dialog-header">
@@ -276,10 +329,13 @@
           <details class="info-card guide-topic" name="guide-topic">
             <summary><span class="guide-icon" aria-hidden="true">↻</span><span data-i18n="freestyleGuide">About Freestyle mode</span></summary>
             <div class="guide-topic-content">
+              <p class="keyboard-tip"><kbd>Space</kbd><span data-i18n="keyboardGuide"></span></p>
               <ol class="guide-steps">
                 <li data-i18n="freeStep1"></li>
                 <li data-i18n="freeStep2"></li>
                 <li data-i18n="freeStep3" data-menu-example></li>
+                <li data-i18n="freeStep4"></li>
+                <li data-i18n="freeStep5"></li>
               </ol>
               <button class="guide-demo" id="guideDemo" type="button">
                 <strong id="guideDemoCount">0</strong>
