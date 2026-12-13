@@ -112,7 +112,7 @@ const zikrList = [
     { text: "99. as-Sabur" },
     {
         text: "Fotiha surasi",
-        full: "Bismillaahir rohmaanir rohiym. Alhamdu lillahi Robbil 'aalamiyn. Ar-rohmanir rohiym. Maliki yavmid-diyn. Iyaaka na'budu va iyyaka nasta'iyn. Ihdinas-sirostol mustaqiym. Sirotjl-laziina an'amta 'alayhim g'oyril mag'duubi 'alayhim valad-doolliyn.",
+        full: "Bismillaahir rohmaanir rohiym. Alhamdu lillahi Robbil 'aalamiyn. Ar-rohmanir rohiym. Maliki yavmid-diyn. Iyaaka na'budu va iyyaka nasta'iyn. Ihdinas-sirostol mustaqiym. Sirotol-laziina an'amta 'alayhim g'oyril mag'duubi 'alayhim valad-doolliyn.",
     },
     {
         text: "Ihlos surasi",
